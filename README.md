@@ -23,15 +23,15 @@ _Platform-specific setup_.
 Follow the correct instructions according to the target platform.
 
 ### Linux
-1. Setup nvim. Easiest way to do this is to download the [universal appimage](https://github.com/neovim/neovim/releases/download/stable/nvim.appimage) file and add an alias to `.bash_profile`. For example:
+1. Setup nvim. Easiest way to do this is to download the [appimage](https://github.com/neovim/neovim/releases/download/stable/nvim-linux-x86_64.appimage) file and add it to `PATH`. For example:
   ```
   cd ~/.config
-  curl -LO https://github.com/neovim/neovim/releases/download/stable/nvim.appimage
-  chmod u+x nvim.appimage
-  mkdir bin
-  mv nvim.appimage bin/nvim
-  echo "export PATH=~/.config/bin:$PATH" >> ~/.bash_profile
+  mkdir -p bin
+  curl -fLo bin/nvim https://github.com/neovim/neovim/releases/download/stable/nvim-linux-x86_64.appimage
+  chmod u+x bin/nvim
+  echo 'export PATH=~/.config/bin:$PATH' >> ~/.bash_profile
   ```
+  _NOTE: On older distributions where the AppImage fails with `GLIBC_2.xx not found`, use an older release tarball instead (e.g. `v0.7.2`'s `nvim-linux64.tar.gz`, which was built against glibc 2.27) and symlink its `bin/nvim` into `~/.config/bin/`._
 
 2. Setup neovim settings according to [other repository](https://github.com/ltorroba/nvim-settings).
 
